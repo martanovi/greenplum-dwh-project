@@ -1,0 +1,81 @@
+=== 1. Top campaigns by ROI ===
+ campaign_id |      campaign_name       | channel_name | orders |  revenue  |   spend   |  profit   |   roi   | roi_rank 
+-------------+--------------------------+--------------+--------+-----------+-----------+-----------+---------+----------
+           1 | CMP-01 Search Boost      | Paid Search  |     44 | 339338.19 | 195003.72 | 144334.47 |  0.7402 |        1
+           3 | CMP-03 Email Retention   | Email        |     48 | 339927.46 | 202652.55 | 137274.91 |  0.6774 |        2
+           4 | CMP-04 Display Awareness | Display Ads  |     47 | 367117.07 | 262386.84 | 104730.23 |  0.3991 |        3
+           2 | CMP-02 Social Reach      | Social Media |     33 | 258411.87 | 185940.90 |  72470.97 |  0.3898 |        4
+           6 | CMP-06 Social Reach      | Social Media |     46 | 370083.44 | 333459.99 |  36623.45 |  0.1098 |        5
+           7 | CMP-07 Email Retention   | Email        |     40 | 326721.64 | 303718.02 |  23003.62 |  0.0757 |        6
+          10 | CMP-10 Social Reach      | Social Media |     38 | 304063.95 | 285792.57 |  18271.38 |  0.0639 |        7
+           9 | CMP-09 Search Boost      | Paid Search  |     40 | 291526.92 | 286276.20 |   5250.72 |  0.0183 |        8
+           8 | CMP-08 Display Awareness | Display Ads  |     40 | 332624.47 | 368044.47 | -35420.00 | -0.0962 |        9
+           5 | CMP-05 Search Boost      | Paid Search  |     41 | 291233.11 | 379076.22 | -87843.11 | -0.2317 |       10
+(10 rows)
+
+=== 2. Spend vs budget ===
+ campaign_id |      campaign_name       |  first_dt  |  last_dt   |  budget   | actual_spend | variance  | budget_used_pct |        status         
+-------------+--------------------------+------------+------------+-----------+--------------+-----------+-----------------+-----------------------
+           1 | CMP-01 Search Boost      | 2025-01-05 | 2025-05-04 | 168000.00 |    195003.72 |  27003.72 |           116.1 | OVER BUDGET
+           2 | CMP-02 Social Reach      | 2025-02-11 | 2025-05-12 | 169000.00 |    185940.90 |  16940.90 |           110.0 | OVER BUDGET
+           3 | CMP-03 Email Retention   | 2025-03-10 | 2025-07-01 | 189000.00 |    202652.55 |  13652.55 |           107.2 | OVER BUDGET
+           4 | CMP-04 Display Awareness | 2025-04-10 | 2025-07-19 | 252000.00 |    262386.84 |  10386.84 |           104.1 | OVER BUDGET
+           6 | CMP-06 Social Reach      | 2025-06-22 | 2025-08-22 | 336000.00 |    333459.99 |  -2540.01 |            99.2 | ON TRACK
+           5 | CMP-05 Search Boost      | 2025-05-18 | 2025-07-25 | 389000.00 |    379076.22 |  -9923.78 |            97.4 | ON TRACK
+           7 | CMP-07 Email Retention   | 2025-07-20 | 2025-09-10 | 322000.00 |    303718.02 | -18281.98 |            94.3 | ON TRACK
+           8 | CMP-08 Display Awareness | 2025-08-26 | 2025-10-29 | 427000.00 |    368044.47 | -58955.53 |            86.2 | UNDER SPENT / RUNNING
+           9 | CMP-09 Search Boost      | 2025-09-23 | 2025-11-23 | 348000.00 |    286276.20 | -61723.80 |            82.3 | UNDER SPENT / RUNNING
+          10 | CMP-10 Social Reach      | 2025-10-30 | 2025-12-29 | 350000.00 |    285792.57 | -64207.43 |            81.7 | UNDER SPENT / RUNNING
+(10 rows)
+
+=== 3. New customers by campaign ===
+ campaign_id |      campaign_name       | channel_name | new_customers | completed_orders | new_cust_share_pct |   spend   | cost_per_new_customer 
+-------------+--------------------------+--------------+---------------+------------------+--------------------+-----------+-----------------------
+           1 | CMP-01 Search Boost      | Paid Search  |            29 |               44 |               65.9 | 195003.72 |               6724.27
+           2 | CMP-02 Social Reach      | Social Media |            20 |               33 |               60.6 | 185940.90 |               9297.05
+           3 | CMP-03 Email Retention   | Email        |            14 |               48 |               29.2 | 202652.55 |              14475.18
+           4 | CMP-04 Display Awareness | Display Ads  |            13 |               47 |               27.7 | 262386.84 |              20183.60
+           5 | CMP-05 Search Boost      | Paid Search  |            10 |               41 |               24.4 | 379076.22 |              37907.62
+           6 | CMP-06 Social Reach      | Social Media |             5 |               46 |               10.9 | 333459.99 |              66692.00
+           7 | CMP-07 Email Retention   | Email        |             4 |               40 |               10.0 | 303718.02 |              75929.51
+           9 | CMP-09 Search Boost      | Paid Search  |             3 |               40 |                7.5 | 286276.20 |              95425.40
+           8 | CMP-08 Display Awareness | Display Ads  |             1 |               40 |                2.5 | 368044.47 |             368044.47
+          10 | CMP-10 Social Reach      | Social Media |             0 |               38 |                0.0 | 285792.57 |                      
+(10 rows)
+
+=== 4. Channels ===
+ channel_id | channel_name | campaigns | orders | new_customers |  revenue  |   spend   | avg_order_amount |  roi   | revenue_share_pct 
+------------+--------------+-----------+--------+---------------+-----------+-----------+------------------+--------+-------------------
+          2 | Social Media |         3 |    117 |            25 | 932559.26 | 805193.46 |          7970.59 | 0.1582 |              29.0
+          1 | Paid Search  |         3 |    125 |            42 | 922098.22 | 860356.14 |          7376.79 | 0.0718 |              28.6
+          4 | Display Ads  |         2 |     87 |            14 | 699741.54 | 630431.31 |          8043.01 | 0.1099 |              21.7
+          3 | Email        |         2 |     88 |            18 | 666649.10 | 506370.57 |          7575.56 | 0.3165 |              20.7
+(4 rows)
+
+=== 5. Monthly trend ===
+   month    | orders | new_customers |  revenue  |   spend   |   roi   
+------------+--------+---------------+-----------+-----------+---------
+ 2025-01-01 |     15 |            14 | 122949.22 |  44983.62 |  1.7332
+ 2025-02-01 |     12 |            10 | 116135.16 |  83298.29 |  0.3942
+ 2025-03-01 |     28 |            15 | 190622.04 | 150754.52 |  0.2645
+ 2025-04-01 |     47 |            20 | 351840.97 | 222320.26 |  0.5826
+ 2025-05-01 |     45 |            12 | 333241.64 | 247606.14 |  0.3459
+ 2025-06-01 |     47 |            11 | 343759.29 | 340595.18 |  0.0093
+ 2025-07-01 |     55 |             9 | 469166.23 | 423103.18 |  0.1089
+ 2025-08-01 |     45 |             4 | 332161.68 | 327960.66 |  0.0128
+ 2025-09-01 |     37 |             2 | 312831.07 | 265194.98 |  0.1796
+ 2025-10-01 |     38 |             2 | 263408.45 | 319048.04 | -0.1744
+ 2025-11-01 |     34 |             0 | 243461.07 | 247778.26 | -0.0174
+ 2025-12-01 |     14 |             0 | 141471.30 | 129708.35 |  0.0907
+(12 rows)
+
+=== 6. Product categories ===
+ product_category | orders_with_category | units | items_amount 
+------------------+----------------------+-------+--------------
+ Beauty           |                  301 |   900 |   2312925.28
+ Books            |                  285 |   862 |   2268339.09
+ Home             |                  302 |   836 |   2122670.62
+ Sports           |                  290 |   858 |   2008560.04
+ Electronics      |                  253 |   730 |   1895879.71
+(5 rows)
+

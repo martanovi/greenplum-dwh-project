@@ -1,0 +1,64 @@
+=== Row counts ===
+            t             | count 
+--------------------------+-------
+ stg.customers            |   100
+ stg.channels             |     4
+ stg.campaigns            |    10
+ stg.orders               |   600
+ stg.order_items          |  2000
+ stg.campaign_daily_spend |   798
+ dds.dim_customers        |   100
+ dds.dim_channels         |     4
+ dds.dim_campaigns        |    10
+ dds.fact_orders          |   600
+ dds.fact_order_items     |  2000
+ dds.fact_campaign_spend  |   798
+ cdm.dm_sales_performance |   798
+ cdm.dm_product_sales     |  1425
+(14 rows)
+
+=== Status distribution ===
+ order_status | count |    sum     
+--------------+-------+------------
+ cancelled    |    96 |  742427.11
+ completed    |   417 | 3221048.12
+ returned     |    87 |  756055.52
+(3 rows)
+
+=== Invariant checks ===
+                          check_name                           | result |         details          
+---------------------------------------------------------------+--------+--------------------------
+ stg minimum volumes                                           | PASS   | 
+ stg -> dds: no lost orders                                    | PASS   | 
+ stg -> dds: no lost order items                               | PASS   | 
+ fact_orders -> dim_customers: no orphans                      | PASS   | 
+ fact_orders -> dim_campaigns: no orphans                      | PASS   | 
+ mart orders_count = completed orders in fact                  | PASS   | 417 vs 417
+ mart order_amount = completed amount in fact                  | PASS   | 3221048.12 vs 3221048.12
+ mart revenue = order_amount                                   | PASS   | 
+ sum(new_customers) = distinct customers with completed orders | PASS   | 99 vs 99
+ mart spend = fact spend                                       | PASS   | 
+ no negative orders_count                                      | PASS   | 
+ customers_count <= orders_count                               | PASS   | 
+ new_customers <= customers_count                              | PASS   | 
+ avg_order_amount = order_amount / orders_count                | PASS   | 
+ roi = (revenue - spend) / spend                               | PASS   | 
+ mart grain unique (report_dt, campaign_id)                    | PASS   | 
+ per-day/campaign check vs independent aggregation             | PASS   | 
+(17 rows)
+
+=== Mart sample ===
+ report_dt  | campaign_id |    campaign_name    | channel_id | channel_name | orders_count | customers_count | order_amount | avg_order_amount | new_customers | campaign_budget |  spend  | revenue  |   roi   |          load_dt          
+------------+-------------+---------------------+------------+--------------+--------------+-----------------+--------------+------------------+---------------+-----------------+---------+----------+---------+---------------------------
+ 2025-01-06 |           1 | CMP-01 Search Boost |          1 | Paid Search  |            1 |               1 |     13725.57 |         13725.57 |             1 |       168000.00 | 1661.53 | 13725.57 |  7.2608 | 2026-11-27 19:50:34.91589
+ 2025-01-09 |           1 | CMP-01 Search Boost |          1 | Paid Search  |            1 |               1 |      2015.59 |          2015.59 |             1 |       168000.00 | 1714.41 |  2015.59 |  0.1757 | 2026-11-27 19:50:34.91589
+ 2025-01-16 |           1 | CMP-01 Search Boost |          1 | Paid Search  |            2 |               2 |     16971.96 |          8485.98 |             2 |       168000.00 | 1596.31 | 16971.96 |  9.6320 | 2026-11-27 19:50:34.91589
+ 2025-01-20 |           1 | CMP-01 Search Boost |          1 | Paid Search  |            1 |               1 |      5845.72 |          5845.72 |             1 |       168000.00 | 1956.10 |  5845.72 |  1.9885 | 2026-11-27 19:50:34.91589
+ 2025-01-21 |           1 | CMP-01 Search Boost |          1 | Paid Search  |            2 |               2 |     16086.56 |          8043.28 |             2 |       168000.00 | 1325.73 | 16086.56 | 11.1341 | 2026-11-27 19:50:34.91589
+ 2025-01-23 |           1 | CMP-01 Search Boost |          1 | Paid Search  |            2 |               2 |     11171.15 |          5585.58 |             2 |       168000.00 | 1639.35 | 11171.15 |  5.8144 | 2026-11-27 19:50:34.91589
+ 2025-01-25 |           1 | CMP-01 Search Boost |          1 | Paid Search  |            1 |               1 |      5475.92 |          5475.92 |             0 |       168000.00 | 2040.57 |  5475.92 |  1.6835 | 2026-11-27 19:50:34.91589
+ 2025-01-27 |           1 | CMP-01 Search Boost |          1 | Paid Search  |            1 |               1 |      8052.77 |          8052.77 |             1 |       168000.00 | 1797.73 |  8052.77 |  3.4794 | 2026-11-27 19:50:34.91589
+ 2025-01-29 |           1 | CMP-01 Search Boost |          1 | Paid Search  |            1 |               1 |     13021.43 |         13021.43 |             1 |       168000.00 | 1356.22 | 13021.43 |  8.6013 | 2026-11-27 19:50:34.91589
+ 2025-01-30 |           1 | CMP-01 Search Boost |          1 | Paid Search  |            2 |               2 |     16966.80 |          8483.40 |             2 |       168000.00 | 1892.50 | 16966.80 |  7.9653 | 2026-11-27 19:50:34.91589
+(10 rows)
+
